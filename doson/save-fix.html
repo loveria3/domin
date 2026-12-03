@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>버셀에 올렸더니 저장이 안 돼요 — 고치는 방법</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="lesson.css?v=20261118b">
+<style>
+.err{display:inline-block;background:#fbf3f3;border:1px solid #efd0d0;color:#a33;font-weight:700;border-radius:6px;padding:4px 10px;margin-top:6px}
+.pic{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.vs div{white-space:normal}
+.vs div b{display:inline;font-size:inherit;margin:0}.vs div>b:first-child{display:block;font-size:12px;margin-bottom:4px}
+.pic div{border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center;font-size:14px;background:#fff}
+.pic .big{font-size:34px;line-height:1.2;display:block;margin-bottom:6px}
+.pic .ok{background:#f1f8f4;border-color:#cfe6d8}
+.pic .no{background:#fbf3f3;border-color:#efd0d0}
+.pic b{display:block;font-size:15px;margin-bottom:2px}
+.drop{display:block;border:2px dashed var(--navy);border-radius:10px;padding:22px 14px;text-align:center;cursor:pointer;background:var(--soft);margin-top:12px;font-size:15px}
+.drop.on{background:#e3e9f5}
+.drop input{display:none}
+#fixMsg{margin-top:10px;font-size:15px;font-weight:700;min-height:1.4em}
+#fixMsg.ok{color:var(--ok)}#fixMsg.bad{color:#a33}
+@media (max-width:640px){.pic{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="4.html#s10">← 4차시 교안으로</a>
+<header>
+  <p class="kicker">4차시 보충 · 버셀에 올린 뒤 생기는 문제</p>
+  <h1>버셀에 올렸더니 <em>저장</em>이 안 돼요</h1>
+  <p class="sub">클로드 안에서는 잘 되던 <b>PDF로 저장</b> 단추가, 내 주소(○○○.vercel.app)에서는 안 될 때 보는 페이지입니다. <b>프롬프트 한 번</b>이면 고쳐집니다.</p>
+</header>
+
+<div class="hook">
+  <p class="q">저장 단추를 눌렀더니 이런 글자가 나왔나요?</p>
+  <p><span class="err">이 화면에서는 파일을 저장할 수 없어요. 브라우저에서 열어 주세요.</span></p>
+  <p>내가 뭘 잘못한 게 <b>아닙니다.</b> 편집기는 멀쩡하고, <b>저장하는 방법 한 군데</b>만 바꿔 주면 됩니다.</p>
+</div>
+
+<nav class="jump">
+  <a href="#s1">1 왜?</a><a href="#s2">2 고치기</a><a href="#s3">3 다시 올리기</a><a href="#s4">4 확인</a><a href="#s5">안 될 때</a>
+</nav>
+
+<section id="s1" data-n="1">
+  <div class="head"><span class="num">1</span><h2>왜 저장이 안 될까요?</h2><span class="time">2분</span></div>
+  <p class="one">클로드가 만든 앱은 저장할 때 <b>"클로드야, 이 파일 저장해 줘"</b> 하고 <b>클로드에게 부탁</b>하도록 만들어져 있습니다.</p>
+  <div class="pic">
+    <div class="ok"><span class="big">🏨 ☎️</span><b>클로드 화면 안</b>호텔 방 전화로 "룸서비스!" 하면<br>프런트(클로드)가 받아서 가져다줍니다.<br>→ <b>저장 잘 됨</b></div>
+    <div class="no"><span class="big">🏠 ☎️</span><b>버셀 주소 · 폰</b>우리 집에서 같은 번호를 누르면<br>받는 사람이 없습니다.<br>→ <b>"저장할 수 없어요"</b></div>
+  </div>
+  <div class="tip">💡 버셀에는 <b>클로드가 없습니다.</b> 그래서 앱이 "클로드야~" 하고 불러도 대답이 없어 저장을 못 하는 거예요.<br>
+  해결 방법은 간단합니다 — 앱에게 <b>"클로드가 없으면, 그냥 다운로드 폴더에 바로 내려받아"</b> 라고 한 줄 가르쳐 주면 됩니다.</div>
+</section>
+
+<section id="s2" data-n="2" class="key">
+  <div class="head"><span class="num">2</span><h2>클로드에게 고쳐 달라고 하기</h2><span class="badge hot">핵심</span><span class="time">5분</span></div>
+  <ol class="step">
+    <li><b>PDF 편집기를 만들었던 그 대화창</b>으로 가기 (왼쪽 목록에서 찾기)</li>
+    <li>아래 <b>복사</b> 단추 → 입력창에 붙여넣기 → 보내기</li>
+  </ol>
+  <div class="box"><div class="bar"><span>프롬프트 — 버셀에서도 저장되게</span></div>
+<div class="txt">이 PDF 편집기를 버셀(vercel.app)에 올렸더니, 저장 단추를 누르면 "이 화면에서는 파일을 저장할 수 없어요"가 나와.
+클로드 밖(버셀 주소, 폰 브라우저)에서도 저장되게 고쳐줘.
+- 클로드 화면 안에서는 지금처럼 저장되고, 클로드가 없는 곳에서는 보통 웹페이지처럼 다운로드 폴더로 바로 내려받게.
+- 'PDF로 저장', '나누어 저장' 처럼 파일을 저장하는 단추는 전부.
+- 지금 있는 기능은 그대로 두고 저장 부분만 고쳐줘.</div></div>
+  <div class="vs">
+    <div class="bad"><b>⚠ 그 대화창이 없거나 사용량이 다 됐으면</b>새 대화를 열고 입력창 <b>＋</b> → <b>파일 올리기</b> → 버셀에 올렸던 <b>index.html</b> 고르기 → 위 프롬프트 붙여넣기</div>
+    <div class="good"><b>😊 미리보기는 그대로예요</b>클로드 화면 안에서는 원래도 저장이 됐으니 달라 보이지 않아요. 진짜 확인은 <b>버셀에 다시 올린 뒤</b>에 합니다.</div>
+  </div>
+  <ol class="step">
+    <li>고쳐진 아티팩트 오른쪽 위 <b>다운로드</b></li>
+    <li>받은 파일 이름을 <b>index</b>로 바꾸기 (뒤의 .html은 그대로)</li>
+  </ol>
+</section>
+
+<section id="s3" data-n="3">
+  <div class="head"><span class="num">3</span><h2>버셀에 다시 올리기</h2><span class="time">3분</span></div>
+  <p class="one">처음 올릴 때와 똑같습니다. 고친 파일로 <b>한 번 더</b> 끌어다 놓으면 됩니다.</p>
+  <ol class="step">
+    <li><a href="https://vercel.com/drop" target="_blank" rel="noopener"><b>vercel.com/drop</b> ↗</a> 열기 (로그인돼 있으면 바로 끌어다 놓는 칸이 보여요)</li>
+    <li>고친 <b>index.html</b>을 가운데 칸에 끌어다 놓기</li>
+    <li><b>Project Name</b>에 <b>처음과 다른 영어 이름</b> (예: <b>jiae-pdf2</b>) → <b>Deploy</b></li>
+    <li><b>Continue to Project</b> → <b>Domains</b> 아래 <b>새 ○○○.vercel.app</b> 주소가 고쳐진 편집기</li>
+  </ol>
+  <p class="warnnote">⚠ 예전 주소는 그대로 <b>저장이 안 되는 옛날 편집기</b>입니다. 패들렛·카톡에 올린 주소를 <b>새 주소로 바꿔</b> 주세요. 폰 홈 화면 아이콘도 새 주소로 다시 추가하세요.</p>
+  <a class="btn line" href="vercel-help.html" target="_blank" rel="noopener">🎬 버셀 올리기 화면으로 따라 하기 ↗</a>
+</section>
+
+<section id="s4" data-n="4">
+  <div class="head"><span class="num">4</span><h2>잘 고쳐졌는지 확인</h2><span class="time">2분</span></div>
+  <ul class="chk">
+    <li><b>새 주소</b>를 열고 PDF나 사진 하나 올리기 → <b>PDF로 저장</b> → 파일 이름 적고 <b>저장</b></li>
+    <li>컴퓨터: <b>다운로드</b> 폴더에 방금 이름의 PDF가 생겼는지 (크롬 오른쪽 위 ⬇ 표시)</li>
+    <li>갤럭시: 알림창에 <b>다운로드 완료</b> → 눌러서 열리는지</li>
+    <li>아이폰: 미리보기가 열리면 <b>공유(□↑) → 파일에 저장</b></li>
+  </ul>
+</section>
+
+<section id="s5" data-n="안 될 때">
+  <div class="head"><span class="num y">!</span><h2>그래도 안 될 때</h2></div>
+  <h3>① 클로드에게 한 번 더</h3>
+  <div class="box"><div class="bar"><span>프롬프트 — 아직도 안 될 때</span></div>
+<div class="txt">버셀 주소에서 저장 단추를 눌렀더니 아직도 "[화면에 나온 글자 그대로]" 가 나와.
+클로드가 없는 일반 브라우저에서도 저장되게, 파일을 a 태그 download 방식으로 직접 내려받는 방법으로 바꿔줘. 지금 있는 기능은 그대로 둬.</div></div>
+  <h3>② 클로드 없이 자동으로 고치기 (사용량이 다 됐을 때)</h3>
+  <p class="one">버셀에 올렸던 <b>index.html</b>을 아래 칸에 넣으면, 저장 부분을 고친 <b>새 index.html</b>이 바로 내려받아집니다. 파일은 이 컴퓨터 안에서만 고쳐지고 어디에도 올라가지 않아요.</p>
+  <label class="drop" id="drop">📄 여기에 <b>index.html</b>을 끌어다 놓거나, 눌러서 고르세요
+    <input type="file" id="fixIn" accept=".html,.htm,text/html">
+  </label>
+  <p id="fixMsg"></p>
+  <p class="note">고쳐진 파일을 받았으면 위 <a href="#s3">3 다시 올리기</a>로 가세요.</p>
+  <h3>③ 그래도 안 되면</h3>
+  <p class="note">완성본으로 바꿔 올려도 됩니다 → <a href="pdf.html" download="index.html"><b>완성본을 index.html로 받기</b></a> (버셀에서도 저장되는 버전)</p>
+</section>
+
+<div class="end">
+  <h2>기억할 것 세 줄</h2>
+  <p><b>1.</b> 클로드 안에서 만든 앱은 저장할 때 <b>클로드에게 부탁</b>한다 — 버셀엔 클로드가 없다</p>
+  <p><b>2.</b> 고치는 말: <b>"클로드가 없는 곳에서는 바로 내려받게. 나머지는 그대로"</b></p>
+  <p><b>3.</b> 고친 파일은 <b>index</b>로 이름 바꿔 버셀에 <b>다시</b> 올리고, <b>새 주소</b>로 바꿔 쓰기</p>
+  <p class="next">📒 5차시 장부 앱의 <b>백업 받기</b>도 버셀에서 안 되면 — 위 프롬프트의 'PDF 편집기'만 '장부'로 바꿔서 쓰세요.</p>
+</div>
+
+<footer>클로드로 만드는 내 일상 · 마음에도순 · 4차시 보충 &nbsp;|&nbsp; 제주도민대학 열린강의실 · 강사 강지애</footer>
+</div>
+<script src="lesson.js"></script>
+<script>
+/* 자동 고치기: 클로드 전용 저장(window.claude.use('downloads'))이 없을 때 보통 다운로드로 대신하는 짧은 코드를 <head> 맨 앞에 넣는다 */
+(function(){
+  var MARK='/* doson-save-fix */';
+  var SHIM='<script>'+MARK+'(function(){var c=window.claude;if(c&&typeof c.use==="function")return;'+
+    'function dl(o){o=o||{};var b=o.data instanceof Blob?o.data:new Blob([o.data==null?"":o.data],{type:o.mimeType||o.type||""});'+
+    'var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=o.filename||o.name||"file";a.style.display="none";'+
+    'document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},60000);return Promise.resolve(true)}'+
+    'window.claude=Object.assign(c||{},{use:function(n){return n==="downloads"?Promise.resolve({save:dl,download:dl}):Promise.reject({code:"host_unavailable"})}})})();<\/script>';
+  var inp=document.getElementById('fixIn'),drop=document.getElementById('drop'),msg=document.getElementById('fixMsg');
+  function say(t,k){msg.textContent=t;msg.className=k||'';}
+  function fix(file){
+    if(!file)return;
+    if(!/\.html?$/i.test(file.name)){say('.html 파일을 넣어 주세요. (지금 넣은 파일: '+file.name+')','bad');return;}
+    var r=new FileReader();
+    r.onload=function(){
+      var s=String(r.result);
+      if(s.indexOf(MARK)>=0){say('이미 고쳐진 파일이에요. 이 파일을 그대로 버셀에 올리면 됩니다.','ok');return;}
+      if(!/claude/.test(s)){say('이 파일은 클로드 전용 저장을 쓰지 않아요. 그래도 안 되면 위 ① 프롬프트를 써 주세요.','bad');return;}
+      var out=/<head[^>]*>/i.test(s)?s.replace(/<head[^>]*>/i,function(m){return m+'\n'+SHIM;}):SHIM+'\n'+s;
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));
+      a.download='index.html';document.body.appendChild(a);a.click();a.remove();
+      say('✅ 고쳤어요! 다운로드 폴더에 새 index.html이 받아졌어요. (이름이 index (1).html이면 index로 바꿔 주세요)','ok');
+    };
+    r.onerror=function(){say('파일을 읽지 못했어요. 다시 넣어 주세요.','bad');};
+    r.readAsText(file,'utf-8');
+  }
+  inp.addEventListener('change',function(){fix(inp.files[0]);inp.value='';});
+  ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('on');});});
+  ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('on');});});
+  drop.addEventListener('drop',function(ev){fix(ev.dataTransfer.files[0]);});
+})();
+</script>
+</body>
+</html>
